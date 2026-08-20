@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef5fb;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -12,15 +12,66 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ------------------------------------------------------------------ */
+/* LabFlow design tokens                                               */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Brand — sky */
+  --color-primary: #0284c7;
+  --color-primary-hover: #0369a1;
+  --color-primary-active: #075985;
+  --color-primary-soft: #e0f2fe;
+  --color-primary-faint: #f0f9ff;
+
+  /* Accent — indigo */
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-soft: #e0e7ff;
+  --color-accent-faint: #eef2ff;
+
+  /* Status — red / amber / emerald */
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+  --color-danger-active: #991b1b;
+  --color-danger-soft: #fecaca;
+  --color-danger-faint: #fef2f2;
+
+  --color-warning: #d97706;
+  --color-warning-soft: #fde68a;
+  --color-warning-faint: #fffbeb;
+
+  --color-success: #059669;
+  --color-success-soft: #a7f3d0;
+  --color-success-faint: #ecfdf5;
+
+  --color-info: #0284c7;
+  --color-info-soft: #e0f2fe;
+  --color-info-faint: #f0f9ff;
+
+  /* Neutrals / surfaces */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+  --color-subtle: #94a3b8;
+
+  /* Sidebar */
+  --color-sidebar: #0c4a6e;
+  --color-sidebar-deep: #082f49;
+  --color-sidebar-text: #bae6fd;
+
+  /* Radii & shadows */
+  --radius-card: 1rem;
+  --radius-control: 0.5rem;
+  --shadow-card:
+    0 1px 3px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-elevated:
+    0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.04);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
