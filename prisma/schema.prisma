@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String?
+  email         String    @unique @db.VarChar(255)
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  rank          String?
+  role          String?   @default("user")
+  accounts      Account[]
+  sessions      Session[]
+
+  @@map("users")
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String    @db.VarChar(255)
+  providerId            String    @db.VarChar(255)
+  userId                String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  issuer                String    @db.VarChar(255)
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, accountId])
+  @@unique([issuer, accountId])
+  @@map("accounts")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  expiresAt DateTime
+  token     String   @unique @db.VarChar(255)
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String   @db.VarChar(255)
+  value      String   @db.VarChar(255)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([identifier, value])
+  @@map("verifications")
+}
+
+model Sample {
+  id              Int       @id @default(autoincrement())
+  sampleId        String    @unique @db.VarChar(50)
+  test            String    @db.VarChar(100)
+  department      String    @db.VarChar(50)
+  receivedAt      DateTime  @db.Timestamp(6)
+  completedAt     DateTime? @db.Timestamp(6)
+  status          String    @db.VarChar(20)
+  rejectionReason String?   @db.VarChar(255)
+
+  @@map("samples")
+}
+
+model Reagent {
+  id         Int      @id @default(autoincrement())
+  reagent    String   @db.VarChar(100)
+  brand      String   @db.VarChar(100)
+  quantity   Float
+  minStock   Float
+  expiryDate DateTime @db.Date
+
+  @@map("reagents")
+}

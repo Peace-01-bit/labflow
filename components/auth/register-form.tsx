@@ -64,6 +64,17 @@ export function RegisterForm() {
         />
       </div>
 
+      <div>
+        <Label htmlFor="adminKey">Admin setup key (optional)</Label>
+        <Input
+          id="adminKey"
+          name="adminKey"
+          type="password"
+          autoComplete="off"
+          placeholder="Only required for an admin account"
+        />
+      </div>
+
       <Button type="submit" className="w-full" disabled={pending}>
         {pending ? "Creating account…" : "Create account"}
       </Button>
