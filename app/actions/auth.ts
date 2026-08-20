@@ -1,9 +1,8 @@
 "use server";
 
+import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
-import { createSession, destroySession } from "@/lib/auth";
-import { createUser, getUserByEmail } from "@/lib/db";
-import { hashPassword, verifyPassword } from "@/lib/password";
+import { headers } from "next/headers";
 
 export interface AuthResult {
   error?: string;
@@ -29,18 +28,21 @@ export async function register(
   if (password.length < 6) {
     return { error: "Password must be at least 6 characters long." };
   }
-  const existing = await getUserByEmail(email);
-  if (existing) {
-    return { error: "An account with this email already exists." };
+
+  const res: any = await auth.api.signUpEmail({
+    body: {
+      name,
+      email,
+      password,
+      rank,
+    },
+    headers: await headers(),
+  });
+
+  if (res?.error) {
+    return { error: res.error.message ?? "Registration failed." };
   }
 
-  const user = await createUser({
-    name,
-    rank,
-    email,
-    passwordHash: hashPassword(password),
-  });
-  await createSession(user.id);
   redirect("/");
 }
 
@@ -55,16 +57,24 @@ export async function login(
     return { error: "Please enter your email and password." };
   }
 
-  const user = await getUserByEmail(email);
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return { error: "Invalid email or password." };
+  const res: any = await auth.api.signInEmail({
+    body: {
+      email,
+      password,
+    },
+    headers: await headers(),
+  });
+
+  if (res?.error) {
+    return { error: res.error.message ?? "Invalid email or password." };
   }
 
-  await createSession(user.id);
   redirect("/");
 }
 
 export async function logout(): Promise<void> {
-  await destroySession();
+  await auth.api.signOut({
+    headers: await headers(),
+  });
   redirect("/login");
 }

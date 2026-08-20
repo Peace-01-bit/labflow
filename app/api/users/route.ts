@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       name: name.trim(),
       rank: rank.trim(),
       email: email.trim().toLowerCase(),
-      passwordHash: hashPassword(password),
+      passwordHash: await hashPassword(password),
       role: role as "admin" | "user",
     });
     return NextResponse.json({ user }, { status: 201 });

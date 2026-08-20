@@ -36,7 +36,7 @@ export interface Reagent {
 }
 
 export interface User {
-  id: number;
+  id: string;
   name: string;
   rank: string;
   email: string;

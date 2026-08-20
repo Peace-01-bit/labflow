@@ -34,7 +34,7 @@ export async function createUserAction(formData: FormData) {
     name,
     rank,
     email,
-    passwordHash: hashPassword(password),
+    passwordHash: await hashPassword(password),
     role: role === "admin" ? "admin" : "user",
   });
 
@@ -47,7 +47,7 @@ export async function deleteUserAction(formData: FormData) {
     throw new Error("Forbidden");
   }
 
-  const id = Number(formData.get("id"));
+  const id = String(formData.get("id"));
   if (!Number.isInteger(id)) {
     return { error: "Invalid user id." };
   }
