@@ -1,9 +1,17 @@
-import { redirect } from "next/navigation";
+import { AuthPage } from "@/components/auth/auth-page";
+import { RegisterForm } from "@/components/auth/register-form";
 
 export const metadata = {
   title: "Create account | LabFlow",
 };
 
 export default function RegisterPage() {
-  redirect("/login?message=Contact+your+administrator+for+an+account.");
+  return (
+    <AuthPage
+      title="Create account"
+      subtitle="Set up your LabFlow account."
+    >
+      <RegisterForm />
+    </AuthPage>
+  );
 }
