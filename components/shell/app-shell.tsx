@@ -28,14 +28,16 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen">
-      <button
-        type="button"
-        onClick={() => setMobileOpen(true)}
-        className="fixed top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-control bg-surface shadow-md text-muted md:hidden"
-        aria-label="Open menu"
-      >
-        <MenuIcon className="h-5 w-5" />
-      </button>
+      {!mobileOpen && (
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="fixed top-6 left-5 z-50 flex h-11 w-11 items-center justify-center rounded-xl bg-surface shadow-md text-muted md:hidden"
+          aria-label="Open menu"
+        >
+          <MenuIcon className="h-5 w-5" />
+        </button>
+      )}
 
       {mobileOpen && (
         <div
@@ -45,9 +47,9 @@ export function AppShell({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-sidebar via-sidebar-deep to-sidebar-deep transition-transform duration-300 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-sidebar via-sidebar-deep to-sidebar-deep transition-all duration-300 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
-        } ${collapsed ? "w-20" : "w-64"}`}
+        } w-20 ${collapsed ? "md:w-20" : "md:w-64"}`}
       >
         <div className="flex items-center gap-3 px-5 py-5">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-primary text-white shadow-lg shadow-sidebar/60">
@@ -107,7 +109,9 @@ export function AppShell({
       </aside>
 
       <main
-        className={`flex-1 transition-all duration-300 md:ml-64 p-4 md:p-8 pl-12 md:pl-8`}
+        className={`flex-1 transition-all duration-300 ${
+          collapsed ? "md:ml-20" : "md:ml-64"
+        } p-4 md:p-8 ${mobileOpen ? "ml-20" : "ml-0"} pl-20 md:pl-8 mt-16 md:mt-0`}
       >
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
