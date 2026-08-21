@@ -43,7 +43,7 @@ export function NavLinks({
             title={collapsed ? label : undefined}
           >
             <Icon className="h-5 w-5 shrink-0" />
-            <span className={`truncate ${collapsed ? "md:hidden" : ""}`}>{label}</span>
+            <span className={`truncate ${collapsed ? "md:hidden" : "hidden md:inline"}`}>{label}</span>
           </Link>
         );
       })}
@@ -60,7 +60,7 @@ export function NavLinks({
           <svg className="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-3.438-3.44 4.125 4.125 0 00-3.815 2.025M15 19.128v.003M15 19.128a48.47 48.47 0 01-6.364 0M15 19.128v.003M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M12 14.25h3.75m-3.75 2.25h3.75m-3.75 2.25h3.75M5.25 19.5h13.5m-13.5 0v-2.625a3.375 3.375 0 013.375-3.375h1.5A1.125 1.125 0 0113.5 12.75v-1.5a3.375 3.375 0 013.375-3.375h1.5A3.375 3.375 0 0119.5 14.25v2.625M5.25 19.5v-2.625a3.375 3.375 0 013.375-3.375h1.5A1.125 1.125 0 0113.5 12.75v-1.5a3.375 3.375 0 013.375-3.375h1.5A3.375 3.375 0 0119.5 14.25v2.625" />
           </svg>
-          <span className={`truncate ${collapsed ? "md:hidden" : ""}`}>User Management</span>
+          <span className={`truncate ${collapsed ? "md:hidden" : "hidden md:inline"}`}>User Management</span>
         </Link>
       )}
     </nav>

@@ -56,7 +56,7 @@ export function AppShell({
             <BeakerIcon className="h-6 w-6" />
           </span>
           {!collapsed && (
-            <div>
+            <div className="hidden md:block">
               <p className="text-base font-bold leading-tight text-white">
                 LabFlow
               </p>
@@ -79,7 +79,7 @@ export function AppShell({
               {initials(user.name)}
             </span>
             {!collapsed && (
-              <div className="min-w-0 flex-1">
+              <div className="hidden md:flex min-w-0 flex-1 flex-col">
                 <p className="truncate text-sm font-medium text-white">
                   {user.name}
                 </p>
