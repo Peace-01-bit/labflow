@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { logout } from "@/app/actions/auth";
 import { BeakerIcon, LogoutIcon, MenuIcon, XIcon } from "@/components/icons";
 import { NavLinks } from "@/components/shell/nav-links";
 import type { SafeUser } from "@/lib/types";
@@ -23,13 +24,30 @@ export function AppShell({
 }) {
   const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen">
+      <button
+        type="button"
+        onClick={() => setMobileOpen(true)}
+        className="fixed top-4 left-4 z-50 flex h-10 w-10 items-center justify-center rounded-control bg-surface shadow-md text-muted md:hidden"
+        aria-label="Open menu"
+      >
+        <MenuIcon className="h-5 w-5" />
+      </button>
+
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col bg-gradient-to-b from-sidebar via-sidebar-deep to-sidebar-deep transition-all duration-300 ${
-          collapsed ? "w-20" : "w-64"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-sidebar via-sidebar-deep to-sidebar-deep transition-transform duration-300 md:translate-x-0 ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        } ${collapsed ? "w-20" : "w-64"}`}
       >
         <div className="flex items-center gap-3 px-5 py-5">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-primary text-white shadow-lg shadow-sidebar/60">
@@ -66,11 +84,7 @@ export function AppShell({
                 <p className="truncate text-xs text-sidebar-text/70">{user.rank}</p>
               </div>
             )}
-            <form
-              action="/api/auth/sign-out"
-              method="POST"
-              className="shrink-0"
-            >
+            <form action={logout} className="shrink-0">
               <button
                 type="submit"
                 aria-label="Log out"
@@ -85,7 +99,7 @@ export function AppShell({
         <button
           type="button"
           onClick={() => setCollapsed(!collapsed)}
-          className="absolute -right-3 top-20 flex h-6 w-6 items-center justify-center rounded-full bg-surface shadow-md text-muted hover:text-text"
+          className="absolute -right-3 top-20 hidden md:flex h-6 w-6 items-center justify-center rounded-full bg-surface shadow-md text-muted hover:text-text"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? <MenuIcon className="h-3 w-3" /> : <XIcon className="h-3 w-3" />}
@@ -93,9 +107,7 @@ export function AppShell({
       </aside>
 
       <main
-        className={`flex-1 transition-all duration-300 ${
-          collapsed ? "ml-20" : "ml-64"
-        } px-8 py-8`}
+        className={`flex-1 transition-all duration-300 md:ml-64 p-4 md:p-8`}
       >
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>

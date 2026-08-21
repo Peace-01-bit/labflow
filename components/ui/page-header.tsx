@@ -29,14 +29,16 @@ export function PageHeader({
           ))}
         </nav>
       )}
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-text">{title}</h1>
           {description && (
             <p className="mt-0.5 text-sm text-muted">{description}</p>
           )}
         </div>
-        {action}
+        {action && (
+          <div className="flex shrink-0">{action}</div>
+        )}
       </div>
     </div>
   );

@@ -28,7 +28,7 @@ export function Card({
       className={`rounded-card ${variants[variant]} ${className}`}
     >
       {(title || action) && (
-        <div className="mb-4 flex items-start justify-between gap-3 px-6 pt-5">
+        <div className="mb-4 flex items-start justify-between gap-3 px-4 py-4 sm:px-6 sm:pt-5">
           <div>
             {title && (
               <h2 className="text-sm font-semibold text-text">{title}</h2>
@@ -40,7 +40,7 @@ export function Card({
           {action}
         </div>
       )}
-      <div className="px-6 pb-6">
+      <div className="px-4 pb-4 sm:px-6 sm:pb-6">
         {children}
       </div>
     </section>

@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
 import { AddUserModal } from "@/components/users/add-user-modal";
 import { UserIcon } from "@/components/icons";
+import { Table, TableEmpty, Td, Th, THead, TRow } from "@/components/ui/table";
 
 export const dynamic = "force-dynamic";
 
@@ -26,41 +27,35 @@ export default async function UsersPage() {
       />
 
       <Card className="p-0">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted">
-              <th className="px-6 py-3 font-medium">Name</th>
-              <th className="px-6 py-3 font-medium">Rank</th>
-              <th className="px-6 py-3 font-medium">Email</th>
-              <th className="px-6 py-3 font-medium">Role</th>
-              <th className="px-6 py-3 font-medium">Created</th>
-            </tr>
-          </thead>
+        <Table minWidth="640px">
+          <THead>
+            <Th>Name</Th>
+            <Th>Rank</Th>
+            <Th>Email</Th>
+            <Th>Role</Th>
+            <Th>Created</Th>
+          </THead>
           <tbody>
             {users.map((u) => (
-              <tr key={u.id} className="border-b border-border last:border-0">
-                <td className="px-6 py-3 font-medium text-text">{u.name}</td>
-                <td className="px-6 py-3 text-muted">{u.rank}</td>
-                <td className="px-6 py-3 text-muted">{u.email}</td>
-                <td className="px-6 py-3">
+              <TRow key={u.id}>
+                <Td className="font-medium text-text">{u.name}</Td>
+                <Td className="text-muted">{u.rank}</Td>
+                <Td className="text-muted">{u.email}</Td>
+                <Td>
                   <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
                     u.role === "admin" ? "bg-accent-soft text-accent" : "bg-surface-muted text-muted"
                   }`}>
                     {u.role}
                   </span>
-                </td>
-                <td className="px-6 py-3 text-muted">{new Date(u.createdAt).toLocaleDateString()}</td>
-              </tr>
+                </Td>
+                <Td className="text-muted">{new Date(u.createdAt).toLocaleDateString()}</Td>
+              </TRow>
             ))}
             {users.length === 0 && (
-              <tr>
-                <td colSpan={5} className="px-6 py-8 text-center text-muted">
-                  No users found.
-                </td>
-              </tr>
+              <TableEmpty colSpan={5}>No users found.</TableEmpty>
             )}
           </tbody>
-        </table>
+        </Table>
       </Card>
     </div>
   );

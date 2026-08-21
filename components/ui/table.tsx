@@ -39,7 +39,7 @@ export function Th({
   ...props
 }: ThHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <th className={`px-5 py-3 font-medium ${className}`} {...props}>
+    <th className={`px-3 py-3 font-medium sm:px-5 sm:py-3 ${className}`} {...props}>
       {children}
     </th>
   );
@@ -66,7 +66,7 @@ export function Td({
   ...props
 }: TdHTMLAttributes<HTMLTableCellElement>) {
   return (
-    <td className={`px-5 py-3 ${className}`} {...props}>
+    <td className={`px-3 py-3 sm:px-5 sm:py-3 ${className}`} {...props}>
       {children}
     </td>
   );
@@ -81,7 +81,7 @@ export function TableEmpty({
 }) {
   return (
     <tr>
-      <td colSpan={colSpan} className="px-5 py-12 text-center text-sm text-muted">
+      <td colSpan={colSpan} className="px-3 py-8 text-center text-sm text-muted sm:px-5 sm:py-12">
         {children}
       </td>
     </tr>
