@@ -1,4 +1,3 @@
-import { Client, Pool } from "pg";
 import { hashPassword } from "./password";
 import { prisma } from "./prisma";
 import type { Prisma } from "./generated/prisma/client";
@@ -12,34 +11,7 @@ import type {
   UserRole,
 } from "./types";
 
-const DATABASE_URL = process.env.DATABASE_URL;
-if (!DATABASE_URL) {
-  throw new Error("DATABASE_URL is not configured");
-}
-const dbUrl = DATABASE_URL;
 
-async function ensureDatabase() {
-  const url = new URL(dbUrl);
-  const dbName = url.pathname.replace(/^\//, "");
-  if (!dbName) return;
-
-  url.pathname = "/postgres";
-  const adminUrl = url.toString();
-
-  const adminClient = new Client({ connectionString: adminUrl });
-  try {
-    await adminClient.connect();
-    const { rows } = await adminClient.query(
-      "SELECT datname FROM pg_database WHERE datname = $1",
-      [dbName]
-    );
-    if (rows.length === 0) {
-      await adminClient.query(`CREATE DATABASE "${dbName}"`);
-    }
-  } finally {
-    await adminClient.end();
-  }
-}
 
 let initialized = false;
 let initPromise: Promise<void> | null = null;
@@ -49,10 +21,9 @@ async function ensureInitialized() {
   if (initPromise) return initPromise;
 
   initPromise = (async () => {
-    await ensureDatabase();
-    await prisma.$connect();
-    await seedIfEmpty();
-  })();
+  await prisma.$connect();
+  await seedIfEmpty();
+})();
 
   await initPromise;
   initialized = true;
