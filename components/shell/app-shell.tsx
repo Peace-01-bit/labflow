@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { logout } from "@/app/actions/auth";
+import { useRouter } from "next/navigation";
 import { BeakerIcon, LogoutIcon, MenuIcon, XIcon } from "@/components/icons";
 import { NavLinks } from "@/components/shell/nav-links";
 import type { SafeUser } from "@/lib/types";
@@ -21,6 +21,7 @@ export function AppShell({
   user: SafeUser;
   children: React.ReactNode;
 }) {
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
 
   return (
@@ -65,7 +66,11 @@ export function AppShell({
                 <p className="truncate text-xs text-sidebar-text/70">{user.rank}</p>
               </div>
             )}
-            <form action={logout} className="shrink-0">
+            <form
+              action="/api/auth/sign-out"
+              method="POST"
+              className="shrink-0"
+            >
               <button
                 type="submit"
                 aria-label="Log out"

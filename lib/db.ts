@@ -65,8 +65,7 @@ async function seedIfEmpty() {
   const reagentCount = await prisma.reagent.count();
   if (reagentCount === 0) await seedReagents();
 
-  const userCount = await prisma.user.count();
-  if (userCount === 0) await seedUsers();
+  await seedUsers();
 }
 
 function startOfWeek(d = new Date()): Date {
