@@ -1,4 +1,4 @@
-import { listUsersAction } from "@/app/actions/users";
+import { listUsersAction, deleteUserAction } from "@/app/actions/users";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ export default async function UsersPage() {
             <Th>Email</Th>
             <Th>Role</Th>
             <Th>Created</Th>
+            <Th>Action</Th>
           </THead>
           <tbody>
             {users.map((u) => (
@@ -49,10 +50,23 @@ export default async function UsersPage() {
                   </span>
                 </Td>
                 <Td className="text-muted">{new Date(u.createdAt).toLocaleDateString()}</Td>
+                <Td>
+                  <form action={deleteUserAction}>
+                    <input type="hidden" name="id" value={u.id} />
+                    <Button
+                      type="submit"
+                      variant="ghost"
+                      size="sm"
+                      className="text-danger hover:bg-danger-faint hover:text-danger-hover"
+                    >
+                      Delete
+                    </Button>
+                  </form>
+                </Td>
               </TRow>
             ))}
             {users.length === 0 && (
-              <TableEmpty colSpan={5}>No users found.</TableEmpty>
+              <TableEmpty colSpan={6}>No users found.</TableEmpty>
             )}
           </tbody>
         </Table>

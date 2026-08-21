@@ -47,17 +47,17 @@ export async function deleteUserAction(formData: FormData) {
     throw new Error("Forbidden");
   }
 
-  const id = String(formData.get("id"));
-  if (!Number.isInteger(id)) {
-    return { error: "Invalid user id." };
+  const id = String(formData.get("id") ?? "").trim();
+  if (!id) {
+    throw new Error("Invalid user id.");
   }
 
   const target = await getUserById(id);
   if (!target) {
-    return { error: "User not found." };
+    throw new Error("User not found.");
   }
   if (target.id === current.id) {
-    return { error: "You cannot delete your own account." };
+    throw new Error("You cannot delete your own account.");
   }
 
   await deleteUser(id);
