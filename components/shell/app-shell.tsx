@@ -107,7 +107,7 @@ export function AppShell({
       </aside>
 
       <main
-        className={`flex-1 transition-all duration-300 md:ml-64 p-4 md:p-8`}
+        className={`flex-1 transition-all duration-300 md:ml-64 p-4 md:p-8 pl-12 md:pl-8`}
       >
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
