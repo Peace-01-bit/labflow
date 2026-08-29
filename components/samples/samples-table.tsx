@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
 import { PageHeader } from "@/components/ui/page-header";
+import { Input } from "@/components/ui/field";
 import { Table, TableEmpty, Td, Th, THead, TRow } from "@/components/ui/table";
 import { formatDateTime } from "@/lib/format";
 import type { Sample } from "@/lib/types";
@@ -16,6 +17,13 @@ import type { Sample } from "@/lib/types";
 export function SamplesTable({ samples }: { samples: Sample[] }) {
   const router = useRouter();
   const [addOpen, setAddOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredSamples = samples.filter((sample) =>
+    [sample.sampleId, sample.test, sample.department, sample.status].some((value) =>
+      value.toLowerCase().includes(normalizedQuery)
+    )
+  );
 
   async function changeStatus(sample: Sample, status: Sample["status"]) {
     if (status === sample.status) return;
@@ -70,7 +78,14 @@ export function SamplesTable({ samples }: { samples: Sample[] }) {
         }
       />
 
-      <Card className="p-0">
+      <Card className="space-y-4">
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by sample ID, test, department, or status"
+          aria-label="Search samples"
+        />
         <Table>
           <THead>
             <Th>Sample ID</Th>
@@ -81,7 +96,7 @@ export function SamplesTable({ samples }: { samples: Sample[] }) {
             <Th>Action</Th>
           </THead>
           <tbody>
-            {samples.map((sample) => (
+            {filteredSamples.map((sample) => (
               <TRow key={sample.id}>
                 <Td className="font-medium text-text">{sample.sampleId}</Td>
                 <Td className="text-muted">{sample.test}</Td>
@@ -116,8 +131,10 @@ export function SamplesTable({ samples }: { samples: Sample[] }) {
                 </Td>
               </TRow>
             ))}
-            {samples.length === 0 && (
-              <TableEmpty colSpan={6}>No samples yet. Add your first sample.</TableEmpty>
+            {filteredSamples.length === 0 && (
+              <TableEmpty colSpan={6}>
+                {samples.length === 0 ? "No samples yet. Add your first sample." : "No matching samples found."}
+              </TableEmpty>
             )}
           </tbody>
         </Table>

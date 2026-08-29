@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
 import { PageHeader } from "@/components/ui/page-header";
+import { Input } from "@/components/ui/field";
 import { Table, TableEmpty, Td, Th, THead, TRow } from "@/components/ui/table";
 import { reagentStatus } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
@@ -30,6 +31,13 @@ function toneFor(
 export function InventoryTable({ reagents }: { reagents: Reagent[] }) {
   const router = useRouter();
   const [addOpen, setAddOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredReagents = reagents.filter((reagent) =>
+    [reagent.reagent, reagent.brand, reagentStatus(reagent)].some((value) =>
+      value.toLowerCase().includes(normalizedQuery)
+    )
+  );
 
   async function restock(reagent: Reagent) {
     const input = window.prompt(
@@ -79,7 +87,14 @@ export function InventoryTable({ reagents }: { reagents: Reagent[] }) {
         }
       />
 
-      <Card className="p-0">
+      <Card className="space-y-4">
+        <Input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search by reagent, brand, or status"
+          aria-label="Search inventory"
+        />
         <Table minWidth="760px">
           <THead>
             <Th>Reagent</Th>
@@ -91,7 +106,7 @@ export function InventoryTable({ reagents }: { reagents: Reagent[] }) {
             <Th>Action</Th>
           </THead>
           <tbody>
-            {reagents.map((r) => {
+            {filteredReagents.map((r) => {
               const status = reagentStatus(r);
               return (
                 <TRow key={r.id}>
@@ -125,9 +140,9 @@ export function InventoryTable({ reagents }: { reagents: Reagent[] }) {
                 </TRow>
               );
             })}
-            {reagents.length === 0 && (
+            {filteredReagents.length === 0 && (
               <TableEmpty colSpan={7}>
-                No reagents in inventory yet.
+                {reagents.length === 0 ? "No reagents in inventory yet." : "No matching reagents found."}
               </TableEmpty>
             )}
           </tbody>

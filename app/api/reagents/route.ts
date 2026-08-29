@@ -50,12 +50,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const item = createReagent({
-    reagent: reagent.trim(),
-    brand: brand.trim(),
-    quantity,
-    minStock,
-    expiryDate,
-  });
-  return NextResponse.json({ reagent: item }, { status: 201 });
+  try {
+    const item = await createReagent({
+      reagent: reagent.trim(),
+      brand: brand.trim(),
+      quantity,
+      minStock,
+      expiryDate,
+    });
+    return NextResponse.json({ reagent: item }, { status: 201 });
+  } catch {
+    return NextResponse.json({ error: "Failed to create reagent." }, { status: 500 });
+  }
 }

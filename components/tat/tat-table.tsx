@@ -1,19 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircleIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/field";
 import { Table, TableEmpty, Td, Th, THead, TRow } from "@/components/ui/table";
 import { formatDateTime, formatDuration } from "@/lib/format";
 import type { Sample } from "@/lib/types";
 
 export function TatTable({ samples }: { samples: Sample[] }) {
   const router = useRouter();
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
+  const matchesQuery = (sample: Sample) =>
+    [sample.sampleId, sample.test, sample.department].some((value) =>
+      value.toLowerCase().includes(normalizedQuery)
+    );
 
-  const completed = samples.filter((s) => s.status === "Completed");
-  const processing = samples.filter((s) => s.status === "Processing");
+  const completed = samples.filter((s) => s.status === "Completed" && matchesQuery(s));
+  const processing = samples.filter((s) => s.status === "Processing" && matchesQuery(s));
 
   async function markCompleted(sample: Sample) {
     const res = await fetch(`/api/samples/${sample.id}`, {
@@ -30,6 +38,13 @@ export function TatTable({ samples }: { samples: Sample[] }) {
 
   return (
     <div className="space-y-6">
+      <Input
+        type="search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search by sample ID, test, or department"
+        aria-label="Search turnaround time"
+      />
       {processing.length > 0 && (
         <Card
           title="In Progress"
@@ -91,7 +106,11 @@ export function TatTable({ samples }: { samples: Sample[] }) {
               </TRow>
             ))}
             {completed.length === 0 && (
-              <TableEmpty colSpan={6}>No completed tests yet.</TableEmpty>
+              <TableEmpty colSpan={6}>
+                {samples.some((sample) => sample.status === "Completed")
+                  ? "No matching completed tests found."
+                  : "No completed tests yet."}
+              </TableEmpty>
             )}
           </tbody>
         </Table>

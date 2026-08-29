@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const sample = createSample({
+    const sample = await createSample({
       sampleId: sampleId.trim(),
       test: test.trim(),
       department: department as never,
