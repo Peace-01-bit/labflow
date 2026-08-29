@@ -34,6 +34,8 @@ export function AppShell({
           onClick={() => setMobileOpen(true)}
           className="fixed top-6 left-5 z-50 flex h-11 w-11 items-center justify-center rounded-xl bg-surface shadow-md text-muted md:hidden"
           aria-label="Open menu"
+          aria-expanded={mobileOpen}
+          aria-controls="primary-navigation"
         >
           <MenuIcon className="h-5 w-5" />
         </button>
@@ -47,6 +49,7 @@ export function AppShell({
       )}
 
       <aside
+        id="primary-navigation"
         className={`fixed inset-y-0 left-0 z-50 flex flex-col bg-gradient-to-b from-sidebar via-sidebar-deep to-sidebar-deep transition-all duration-300 md:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         } w-20 ${collapsed ? "md:w-20" : "md:w-64"}`}
@@ -90,7 +93,7 @@ export function AppShell({
               <button
                 type="submit"
                 aria-label="Log out"
-                className="flex h-9 w-9 items-center justify-center rounded-control text-sidebar-text/70 transition-colors hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-control text-sidebar-text/70 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <LogoutIcon className="h-5 w-5" />
               </button>
@@ -111,7 +114,7 @@ export function AppShell({
       <main
         className={`flex-1 transition-all duration-300 ${
           collapsed ? "md:ml-20" : "md:ml-64"
-        } p-4 md:p-8 ${mobileOpen ? "ml-20" : "ml-0"} pl-20 md:pl-8 mt-16 md:mt-0`}
+        } mt-16 p-4 md:mt-0 md:p-8`}
       >
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>

@@ -37,7 +37,7 @@ export function Input({
         </span>
       )}
       <input
-        className={`h-10 w-full rounded-control border bg-surface px-3 text-sm text-text shadow-sm transition-colors placeholder:text-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:bg-surface-muted ${
+        className={`h-11 w-full rounded-control border bg-surface px-3 text-sm text-text shadow-sm transition-colors placeholder:text-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:bg-surface-muted ${
           error
             ? "border-danger focus:border-danger focus:ring-danger/30"
             : "border-border-strong"
@@ -62,7 +62,7 @@ export function Select({
   return (
     <div>
       <select
-        className={`h-10 w-full rounded-control border bg-surface px-3 text-sm text-text shadow-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+        className={`h-11 w-full rounded-control border bg-surface px-3 text-sm text-text shadow-sm transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 ${
           error
             ? "border-danger focus:border-danger focus:ring-danger/30"
             : "border-border-strong"

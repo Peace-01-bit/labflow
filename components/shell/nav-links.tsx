@@ -35,7 +35,7 @@ export function NavLinks({
           <Link
             key={href}
             href={href}
-            className={`flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex min-h-11 items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors ${
               active
                 ? "bg-accent text-white shadow-sm"
                 : "text-sidebar-text/70 hover:bg-white/10 hover:text-white"
@@ -50,7 +50,7 @@ export function NavLinks({
       {userRole === "admin" && (
         <Link
           href="/users"
-          className={`flex items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors ${
+          className={`flex min-h-11 items-center gap-3 rounded-control px-3 py-2 text-sm font-medium transition-colors ${
             pathname.startsWith("/users")
               ? "bg-accent text-white shadow-sm"
               : "text-sidebar-text/70 hover:bg-white/10 hover:text-white"

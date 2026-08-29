@@ -377,8 +377,3 @@ export async function deleteUser(id: string): Promise<boolean> {
   const result = await prisma.user.delete({ where: { id } });
   return result !== null;
 }
-
-/* Fail-fast initialization on module load */
-ensureInitialized().catch((e) => {
-  console.error("LabFlow initialization failed:", e);
-});
