@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LabFlow – Laboratory Management System
+
+\<p align="center">   \<strong>A modern digital platform for streamlined laboratory operations and management.\</strong> \</p>
+
+\<p align="center">   \<a href="[https://labflow-teal.vercel.app](https://labflow-teal.vercel.app)">Live Application\</a> •   \<a href="[https://github.com/Peace-01-bit/labflow](https://github.com/Peace-01-bit/labflow)">Source Code\</a> \</p>
+
+---
+
+## Overview
+
+LabFlow is a full-stack laboratory management web application designed to improve laboratory workflows through digital organisation, efficient record management and streamlined operational processes.
+
+The platform provides a centralised environment for managing laboratory-related activities, including inventory tracking, sample management and rejection records.
+
+LabFlow demonstrates the application of modern web technologies to practical laboratory management challenges.
+
+## Key Features
+
+- **Inventory Management:** Organised tracking and management of laboratory inventory.
+- **Sample Management:** Digital organisation of laboratory sample records.
+- **Rejection Management:** Management and tracking of rejected laboratory records.
+- **Search Functionality:** Search capabilities for easier access to application records.
+- **User Authentication:** Secure user authentication and account management.
+- **Responsive Interface:** An interface designed for accessibility across different screen sizes.
+
+## Technology Stack
+
+| Category       | Technologies                      |
+| -------------- | --------------------------------- |
+| Frontend       | Next.js, React, TypeScript        |
+| Styling        | Tailwind CSS                      |
+| Backend        | Next.js server-side functionality |
+| Database       | PostgreSQL (Neon)                 |
+| ORM            | Prisma                            |
+| Authentication | Better Auth                       |
+| Deployment     | Vercel                            |
+
+## Application Architecture
+
+LabFlow uses a modern full-stack architecture.
+
+- **Frontend:** Next.js and React provide the application interface.
+- **Application Logic:** Server-side functionality handles application operations.
+- **Database Layer:** PostgreSQL provides persistent data storage.
+- **ORM:** Prisma facilitates database access and management.
+- **Authentication:** Better Auth manages user authentication.
+
+## Live Application
+
+Explore LabFlow:
+
+[**https://labflow-teal.vercel.app**](https://labflow-teal.vercel.app)
 
 ## Getting Started
 
-First, run the development server:
+To run the project locally:
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Peace-01-bit/labflow.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd labflow
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root and configure the required environment variables.
+
+Refer to `.env.example` for the required configuration.
+
+Never commit actual API keys, database credentials or authentication secrets.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Goals
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+LabFlow was developed to explore how modern software engineering can support laboratory operations through:
 
-## Learn More
+- Digital workflow organisation.
+- Improved information accessibility.
+- Structured laboratory record management.
+- Efficient inventory and sample tracking.
+- Practical application of full-stack development technologies.
 
-To learn more about Next.js, take a look at the following resources:
+## Future Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Potential areas for further development include:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Expanded reporting and analytics.
+- Advanced inventory monitoring.
+- Additional laboratory workflow automation.
+- Enhanced administrative capabilities.
 
-## Deploy on Vercel
+## Developer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Olanrewaju Peace Oyindamola**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Full-Stack Developer
+
+- GitHub: [https://github.com/Peace-01-bit](https://github.com/Peace-01-bit)
+- Portfolio: Coming Soon
+
+---
+
+\<p align="center">
+&#x20; Built with curiosity, creativity and a passion for solving real-world problems.
+\</p>
+
+
