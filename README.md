@@ -54,17 +54,17 @@ Open `http://localhost:3000` in your browser.
 
 ## 📸 Application Screenshots
 
-### Dashboard
-![LabFlow Screenshot 53](./Screenshot%2053.png)
+### Screenshot 53
+![LabFlow Screenshot 53](https://github.com/Peace-01-bit/labflow/blob/master/Screenshot%20%2853%29.png?raw=true)
 
-### Laboratory Interface
-![LabFlow Screenshot 54](./Screenshot%2054.png)
+### Screenshot 54
+![LabFlow Screenshot 54](https://github.com/Peace-01-bit/labflow/blob/master/Screenshot%20%2854%29.png?raw=true)
 
-### Application View
-![LabFlow Screenshot 55](./Screenshot%2055.png)
+### Screenshot 55
+![LabFlow Screenshot 55](https://github.com/Peace-01-bit/labflow/blob/master/Screenshot%20%2855%29.png?raw=true)
 
-### Additional Interface
-![LabFlow Screenshot 56](./Screenshot%2056.png)
+### Screenshot 56
+![LabFlow Screenshot 56](https://github.com/Peace-01-bit/labflow/blob/master/Screenshot%20%2856%29.png?raw=true)
 
 ## 👩‍💻 Developer
 
