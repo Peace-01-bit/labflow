@@ -52,6 +52,20 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
+## 📸 Application Screenshots
+
+### Dashboard
+![LabFlow Screenshot 53](./Screenshot%2053.png)
+
+### Laboratory Interface
+![LabFlow Screenshot 54](./Screenshot%2054.png)
+
+### Application View
+![LabFlow Screenshot 55](./Screenshot%2055.png)
+
+### Additional Interface
+![LabFlow Screenshot 56](./Screenshot%2056.png)
+
 ## 👩‍💻 Developer
 
 **Peace Olanrewaju**
